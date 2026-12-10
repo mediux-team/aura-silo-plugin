@@ -3,7 +3,7 @@
     {
       "manifest": {
         "plugin_id": "community.aura",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "silo_api_version": "v1",
         "presentation": {
           "display_name": "aura",
@@ -99,14 +99,14 @@
         ]
       },
       "repo_url": "https://github.com/mediux-team/aura-silo-plugin",
-      "checksums_url": "https://github.com/mediux-team/aura-silo-plugin/releases/download/v1.0.0/checksums.txt",
+      "checksums_url": "https://github.com/mediux-team/aura-silo-plugin/releases/download/v1.0.1/checksums.txt",
       "binaries": {
         "linux/amd64": {
-          "url": "https://github.com/mediux-team/aura-silo-plugin/releases/download/v1.0.0/plugin-linux-amd64",
-          "checksum": "5cb56c2811712906afa12e5bcbfa2023d072c0bce7dd3ee1c8c62694cd11dbb9"
+          "url": "https://github.com/mediux-team/aura-silo-plugin/releases/download/v1.0.1/plugin-linux-amd64",
+          "checksum": "8cc0c8f71f72d433b77e7808b0703251cb29590fa1860e8f261f5989de803702"
         }
       },
-      "bundle_url": "https://github.com/mediux-team/aura-silo-plugin/releases/download/v1.0.0/plugin.sigstore.json"
+      "bundle_url": "https://github.com/mediux-team/aura-silo-plugin/releases/download/v1.0.1/plugin.sigstore.json"
     }
   ]
 }

@@ -33,10 +33,10 @@ When aura applies a set to Silo itself, it clears Silo's image lock and refreshe
 1. In Silo, add this plugin repository, then install **aura** from it and enable it. Silo then offers new versions as they're released.
 
     ```text
-    https://raw.githubusercontent.com/xmoosex/aura-silo-plugin/main/index.json
+    https://raw.githubusercontent.com/mediux-team/aura-silo-plugin/main/index.json
     ```
 
-    Or download the zip from the [latest release](https://github.com/xmoosex/aura-silo-plugin/releases/latest) and upload it on Silo's **Plugins** page.
+    Or download the zip from the [latest release](https://github.com/mediux-team/aura-silo-plugin/releases/latest) and upload it on Silo's **Plugins** page.
 
 2. Enter your **aura URL**, the address the plugin reaches aura at, like `http://192.168.1.30:3000`, and your **aura API key** from aura's **Settings > Authentication**. Leave the key empty when aura has no login. Only the plugin talks to aura, so a LAN address is fine. Turn on **Auto Download** to save those sets with Auto Download on, so aura keeps them up to date, and **Apply Whole Set** to save the image types in your Download Defaults with each image you use.
 3. In each library's providers, put **aura** first, right after the local images or NFO provider.

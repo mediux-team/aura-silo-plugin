@@ -12,7 +12,7 @@ func TestManifestIsReadyForACatalog(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := manifest.ValidateCatalogPresentation(m, "https://github.com/xmoosex/aura-silo-plugin"); err != nil {
+	if err := manifest.ValidateCatalogPresentation(m, "https://github.com/mediux-team/aura-silo-plugin"); err != nil {
 		t.Fatal(err)
 	}
 }

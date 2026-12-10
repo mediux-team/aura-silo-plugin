@@ -1,6 +1,6 @@
 {
   "plugin_id": "community.aura",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "checksum": "__CHECKSUM__",
   "silo_api_version": "v1",
   "presentation": {
@@ -10,11 +10,11 @@
     "setup_markdown": "Enter your aura URL and API key, then put **aura** first in each library's providers, right after the local images or NFO provider.",
     "publisher_name": "aura",
     "license_spdx": "MIT",
-    "homepage_url": "https://github.com/xmoosex/aura-silo-plugin",
-    "source_url": "https://github.com/xmoosex/aura-silo-plugin",
-    "support_url": "https://github.com/xmoosex/aura-silo-plugin/issues",
-    "changelog_url": "https://github.com/xmoosex/aura-silo-plugin/releases",
-    "publisher_url": "https://github.com/xmoosex"
+    "homepage_url": "https://github.com/mediux-team/aura-silo-plugin",
+    "source_url": "https://github.com/mediux-team/aura-silo-plugin",
+    "support_url": "https://github.com/mediux-team/aura-silo-plugin/issues",
+    "changelog_url": "https://github.com/mediux-team/aura-silo-plugin/releases",
+    "publisher_url": "https://github.com/mediux-team"
   },
   "supported_platforms": [
     {

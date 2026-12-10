@@ -75,7 +75,7 @@ def main():
     git("tag", tag)
     git("push", "origin", "main", capture=False)
     git("push", "origin", tag, capture=False)
-    print(f"Released {tag}. Follow the release at https://github.com/xmoosex/aura-silo-plugin/actions")
+    print(f"Released {tag}. Follow the release at https://github.com/mediux-team/aura-silo-plugin/actions")
     print("The workflow updates index.json on main afterwards, so run git pull before your next change")
 
 

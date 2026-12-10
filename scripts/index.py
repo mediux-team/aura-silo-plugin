@@ -12,7 +12,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPO = "xmoosex/aura-silo-plugin"
+REPO = "mediux-team/aura-silo-plugin"
 
 
 def main():

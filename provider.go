@@ -34,6 +34,7 @@ const (
 var nominalSizes = map[string][2]int32{
 	"poster":   {1000, 1500},
 	"backdrop": {3840, 2160},
+	"logo":     {2000, 780},
 	"still":    {3840, 2160},
 }
 
@@ -140,7 +141,7 @@ func (s *server) GetMetadata(_ context.Context, r *pluginv1.GetMetadataRequest) 
 	return &pluginv1.GetMetadataResponse{Item: &pluginv1.MetadataItem{ProviderId: ownID, ItemType: r.GetItemType(), ProviderIds: ids}}, nil
 }
 
-// GetImages gives posters and backdrops for a movie or show, or the posters of one season
+// GetImages gives posters, backdrops and logos for a movie or show, or the posters of one season
 func (s *server) GetImages(ctx context.Context, r *pluginv1.GetImagesRequest) (*pluginv1.GetImagesResponse, error) {
 	tmdbID, auraType := itemIdentity(r.GetItemType(), r.GetProviderIds(), r.GetProviderId())
 	if tmdbID == "" {
@@ -159,7 +160,7 @@ func (s *server) GetImages(ctx context.Context, r *pluginv1.GetImagesRequest) (*
 			if image.Kind == "season_poster" && image.SeasonNumber != nil && int32(*image.SeasonNumber) == r.GetSeasonNumber() {
 				chosen = append(chosen, image)
 			}
-		case image.Kind == "poster" || image.Kind == "backdrop":
+		case image.Kind == "poster" || image.Kind == "backdrop" || image.Kind == "logo":
 			chosen = append(chosen, image)
 		}
 	}
@@ -192,11 +193,11 @@ func imageRecord(image auraImage, index, total int, forPurpose, requestLanguage 
 	}
 	record := &pluginv1.ImageRecord{Kind: kind, Url: "aura://" + path, Width: size[0], Height: size[1]}
 
-	// Posters have text, backdrops are textless.
-	// For a refresh aura only offers images it wants used, so posters take the requested language and win Silo's language preference.
+	// Posters and logos have text, backdrops are textless.
+	// For a refresh aura only offers images it wants used, so posters and logos take the requested language and win Silo's language preference.
 	language := languageCode(image.Language)
-	includesText := kind == "poster"
-	if kind == "poster" && forPurpose == purposeRefresh && requestLanguage != "" {
+	includesText := kind == "poster" || kind == "logo"
+	if includesText && forPurpose == purposeRefresh && requestLanguage != "" {
 		language = requestLanguage
 	}
 	if kind == "backdrop" {

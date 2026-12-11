@@ -19,7 +19,7 @@ const imagesCacheTTL = 2 * time.Minute
 // auraImage is one image from aura's /api/plugin/silo/images
 type auraImage struct {
 	ID            string `json:"id"`
-	Kind          string `json:"kind"` // poster, backdrop, season_poster or titlecard
+	Kind          string `json:"kind"` // poster, backdrop, logo, season_poster or titlecard
 	SeasonNumber  *int   `json:"season_number"`
 	EpisodeNumber *int   `json:"episode_number"`
 	Language      string `json:"language"`

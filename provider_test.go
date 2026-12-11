@@ -187,6 +187,7 @@ func TestGetImages(t *testing.T) {
 		{ID: "p1", Kind: "poster", Language: "English", SetRank: 1, Saved: true, Width: 2000, Height: 3000, PreviewURL: "https://mediux/p1?v=1&key=thumb", DownloadPath: "/api/plugin/silo/download/p1"},
 		{ID: "b1", Kind: "backdrop", Language: "English", SetRank: 1, PreviewURL: "https://mediux/b1?v=1&key=thumb", DownloadPath: "/api/plugin/silo/download/b1"},
 		{ID: "p2", Kind: "poster", Language: "Spanish", SetRank: 2, PreviewURL: "https://mediux/p2?v=1&key=thumb", DownloadPath: "/api/plugin/silo/download/p2"},
+		{ID: "l1", Kind: "logo", Language: "English", SetRank: 1, PreviewURL: "https://mediux/l1", DownloadPath: "/api/plugin/silo/download/l1"},
 		{ID: "s1", Kind: "season_poster", SeasonNumber: number(1), SetRank: 1, PreviewURL: "https://mediux/s1", DownloadPath: "/api/plugin/silo/download/s1"},
 		{ID: "s2", Kind: "season_poster", SeasonNumber: number(2), SetRank: 1, PreviewURL: "https://mediux/s2", DownloadPath: "/api/plugin/silo/download/s2"},
 		{ID: "t1", Kind: "titlecard", SeasonNumber: number(1), EpisodeNumber: number(1), SetRank: 1, PreviewURL: "https://mediux/t1", DownloadPath: "/api/plugin/silo/download/t1"},
@@ -199,12 +200,16 @@ func TestGetImages(t *testing.T) {
 		t.Fatal(err)
 	}
 	images := resp.GetImages()
-	if len(images) != 3 {
-		t.Fatalf("got %d images, want the 2 posters and the backdrop", len(images))
+	if len(images) != 4 {
+		t.Fatalf("got %d images, want the 2 posters, the backdrop and the logo", len(images))
 	}
-	// For a refresh, posters take the requested language and backdrops are textless
+	// For a refresh, posters and logos take the requested language and backdrops are textless
 	if images[0].GetKind() != "poster" || images[0].GetLanguage() != "fr" || images[1].GetLanguage() != "" || images[2].GetLanguage() != "fr" {
 		t.Errorf("languages = %q %q %q", images[0].GetLanguage(), images[1].GetLanguage(), images[2].GetLanguage())
+	}
+	logo := images[3]
+	if logo.GetKind() != "logo" || logo.GetLanguage() != "fr" || logo.GetWidth() != 2000 || logo.GetHeight() != 780 || logo.GetMetadata().AsMap()["includes_text"] != true {
+		t.Errorf("logo = %v", logo)
 	}
 	// The size is the image's own, or the nominal one when aura didn't say
 	if images[0].GetWidth() != 2000 || images[0].GetHeight() != 3000 || images[1].GetWidth() != 3840 || images[1].GetHeight() != 2160 {

@@ -10,6 +10,7 @@ When Silo uses one of aura's images, aura saves it in that image's set and appli
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A refresh of an item with a saved set          | The saved set's images, for the image types you selected                                                                                                            |
 | A refresh of an item without one               | Your favorite creators' images only, ranked. Without one, nothing, and Silo uses its next provider                                                                  |
+| A refresh of an item with standalone images    | The saved standalone images in their spots, in place of the sets' images                                                                                            |
 | The image picker in **Edit Metadata > Images** | Every image, ranked, for the movie or show and for each season (needs a Silo version with [silo-server#3145](https://github.com/Silo-Server/silo-server/pull/3145)) |
 
 Silo downloads previews and images straight from MediUX. When Silo downloads an image to use it, the plugin tells aura, and aura saves that image's type from its set:
@@ -18,13 +19,17 @@ Silo downloads previews and images straight from MediUX. When Silo downloads an 
 | ----------------------- | ------------------------------------------------- |
 | A poster                | The set's poster                                  |
 | A backdrop              | The set's backdrop                                |
-| A season poster         | The set's season posters (or the Specials poster) |
-| An episode's title card | The set's title cards                             |
+| A logo                  | The set's logo                                    |
+| A season poster         | The set's season posters, Specials included       |
+| A season backdrop       | The set's season backdrops, Specials included     |
+| An episode's titlecard  | The set's titlecards                              |
 
 - Turn on **Apply Whole Set** to also save the image types in your Download Defaults from the set.
 - A type saved from the set takes over that type from the item's other saved sets, and the types the set already has saved are kept.
 - From a refresh, only a favorite creator's set is saved. Anything you pick in the image picker is saved.
-- Silo's image picker asks plugins for episodes with the show's images, so title cards come from a refresh.
+- Silo's image picker asks plugins for episodes with the show's images, so titlecards come from a refresh.
+
+The image picker also has MediUX's **standalone images**, the ones creators upload outside a set, after the sets. Their set is shown as **Standalone image**. Picking one saves it in aura for its own spot, like Season 2's poster, and your sets keep the other spots.
 
 When aura applies a set to Silo itself, it clears Silo's image lock and refreshes the item, so Silo gets the images from this plugin and later refreshes keep them.
 

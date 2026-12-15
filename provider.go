@@ -141,7 +141,7 @@ func (s *server) GetMetadata(_ context.Context, r *pluginv1.GetMetadataRequest) 
 	return &pluginv1.GetMetadataResponse{Item: &pluginv1.MetadataItem{ProviderId: ownID, ItemType: r.GetItemType(), ProviderIds: ids}}, nil
 }
 
-// GetImages gives posters, backdrops and logos for a movie or show, or the posters of one season
+// GetImages gives posters, backdrops and logos for a movie or show, or the posters and backdrops of one season
 func (s *server) GetImages(ctx context.Context, r *pluginv1.GetImagesRequest) (*pluginv1.GetImagesResponse, error) {
 	tmdbID, auraType := itemIdentity(r.GetItemType(), r.GetProviderIds(), r.GetProviderId())
 	if tmdbID == "" {
@@ -157,7 +157,7 @@ func (s *server) GetImages(ctx context.Context, r *pluginv1.GetImagesRequest) (*
 	for _, image := range images {
 		switch {
 		case r.SeasonNumber != nil:
-			if image.Kind == "season_poster" && image.SeasonNumber != nil && int32(*image.SeasonNumber) == r.GetSeasonNumber() {
+			if isSeasonImage(image.Kind) && image.SeasonNumber != nil && int32(*image.SeasonNumber) == r.GetSeasonNumber() {
 				chosen = append(chosen, image)
 			}
 		case image.Kind == "poster" || image.Kind == "backdrop" || image.Kind == "logo":
@@ -179,10 +179,7 @@ func (s *server) GetImages(ctx context.Context, r *pluginv1.GetImagesRequest) (*
 // imageRecord turns an aura image into a Silo image record.
 // Silo picks the highest rated image of the first provider, so the rating falls with aura's rank.
 func imageRecord(image auraImage, index, total int, forPurpose, requestLanguage string) (*pluginv1.ImageRecord, error) {
-	kind := image.Kind
-	if kind == "season_poster" {
-		kind = "poster"
-	}
+	kind := strings.TrimPrefix(image.Kind, "season_")
 	path, err := encodePath(image)
 	if err != nil {
 		return nil, err
@@ -213,11 +210,16 @@ func imageRecord(image auraImage, index, total int, forPurpose, requestLanguage 
 	if record.Metadata, err = structpb.NewStruct(fields); err != nil {
 		return nil, err
 	}
-	if image.SeasonNumber != nil && image.Kind == "season_poster" {
+	if image.SeasonNumber != nil && isSeasonImage(image.Kind) {
 		n := int32(*image.SeasonNumber)
 		record.SeasonNumber = &n
 	}
 	return record, nil
+}
+
+// isSeasonImage is whether the kind is a season's poster or backdrop
+func isSeasonImage(kind string) bool {
+	return kind == "season_poster" || kind == "season_backdrop"
 }
 
 // GetSeasons gives each season the best ranked season poster
@@ -246,7 +248,7 @@ func (s *server) GetSeasons(ctx context.Context, r *pluginv1.GetSeasonsRequest) 
 	return out, nil
 }
 
-// GetEpisodes gives each episode of the season the best ranked title card
+// GetEpisodes gives each episode of the season the best ranked titlecard
 func (s *server) GetEpisodes(ctx context.Context, r *pluginv1.GetEpisodesRequest) (*pluginv1.GetEpisodesResponse, error) {
 	tmdbID, _ := itemIdentity("series", r.GetProviderIds(), r.GetSeriesProviderId())
 	if tmdbID == "" {

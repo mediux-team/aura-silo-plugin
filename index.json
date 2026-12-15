@@ -89,7 +89,7 @@
                 {
                   "key": "whole_set",
                   "label": "Apply Whole Set",
-                  "description": "When you use an image from this plugin, aura saves and applies the image types in your Download Defaults from its set. Off, aura saves only the type you used: the poster, backdrop, season posters or title cards.",
+                  "description": "When you use an image from this plugin, aura saves and applies the image types in your Download Defaults from its set. Off, aura saves only the type you used: the poster, backdrop, logo, season posters, season backdrops or titlecards.",
                   "control": 5
                 }
               ]

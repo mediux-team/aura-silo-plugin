@@ -190,6 +190,7 @@ func TestGetImages(t *testing.T) {
 		{ID: "l1", Kind: "logo", Language: "English", SetRank: 1, PreviewURL: "https://mediux/l1", DownloadPath: "/api/plugin/silo/download/l1"},
 		{ID: "s1", Kind: "season_poster", SeasonNumber: number(1), SetRank: 1, PreviewURL: "https://mediux/s1", DownloadPath: "/api/plugin/silo/download/s1"},
 		{ID: "s2", Kind: "season_poster", SeasonNumber: number(2), SetRank: 1, PreviewURL: "https://mediux/s2", DownloadPath: "/api/plugin/silo/download/s2"},
+		{ID: "sb2", Kind: "season_backdrop", SeasonNumber: number(2), SetRank: 1, PreviewURL: "https://mediux/sb2", DownloadPath: "/api/plugin/silo/download/sb2"},
 		{ID: "t1", Kind: "titlecard", SeasonNumber: number(1), EpisodeNumber: number(1), SetRank: 1, PreviewURL: "https://mediux/t1", DownloadPath: "/api/plugin/silo/download/t1"},
 	}
 	s := newTestServer(t, aura.URL)
@@ -223,13 +224,14 @@ func TestGetImages(t *testing.T) {
 		t.Errorf("ratings = %v %v %v, want falling from 10", r0, r1, r2)
 	}
 
-	// A season only has its own posters
+	// A season only has its own poster and backdrop
 	season := int32(2)
 	resp, err = s.GetImages(ctx, &pluginv1.GetImagesRequest{ProviderId: "show:1", ItemType: "series", SeasonNumber: &season, ProviderIds: ids(t, map[string]any{"tmdb": "1"})})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(resp.GetImages()) != 1 || resp.GetImages()[0].GetSeasonNumber() != 2 || resp.GetImages()[0].GetKind() != "poster" {
+	if len(resp.GetImages()) != 2 || resp.GetImages()[0].GetSeasonNumber() != 2 || resp.GetImages()[0].GetKind() != "poster" ||
+		resp.GetImages()[1].GetSeasonNumber() != 2 || resp.GetImages()[1].GetKind() != "backdrop" || resp.GetImages()[1].GetLanguage() != "" {
 		t.Errorf("season 2 images = %v", resp.GetImages())
 	}
 
@@ -330,7 +332,7 @@ func TestGetSeasonsAndEpisodes(t *testing.T) {
 		got = append(got, ref.DownloadPath)
 	}
 	if strings.Join(got, ",") != "/d/e1,/d/e2" {
-		t.Errorf("season 1 title cards = %v, want the best ranked of each episode", got)
+		t.Errorf("season 1 titlecards = %v, want the best ranked of each episode", got)
 	}
 }
 
